@@ -28,8 +28,7 @@ def solve(data):
 
     # Small-weight graphs: counting sort by weight after a sample gate.
     sample = ws[::max(1, m // 256)]
-    if max(sample) <= 8192 and max(ws) <= 8192:
-        top = max(ws)
+    if max(sample) <= 8192 and (top := max(ws)) <= 8192:
         buckets = [[] for _ in range(top + 1)]
         for u, v, w in zip(us, vs, ws):
             if u != v:
